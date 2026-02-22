@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITI Training Officer • MP Police Exam</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <div class="landing-content">
+            <div class="logo-large">
+                <i class="fas fa-tools"></i>
+                <h1>ITI Training Officer</h1>
+                <p>MP Police • सीधी भर्ती परीक्षा</p>
+            </div>
+            
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <i class="fas fa-file-alt"></i>
+                    <div class="stat-number">100</div>
+                    <div>Total Questions</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-number">2 Hours</div>
+                    <div>Time Duration</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-number">No Negative</div>
+                    <div>Marking</div>
+                </div>
+            </div>
+            
+            <button class="start-btn" id="startTestBtn">
+                <i class="fas fa-play"></i>
+                Start Test
+            </button>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Instructions</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Total 100 Questions - 100 Marks</li>
+                    <li><i class="fas fa-check"></i> Section A: Technical (75 Questions)</li>
+                    <li><i class="fas fa-check"></i> Section B: General (25 Questions)</li>
+                    <li><i class="fas fa-check"></i> Time: 2 Hours (120 Minutes)</li>
+                    <li><i class="fas fa-check"></i> No Negative Marking</li>
+                    <li><i class="fas fa-check"></i> Hindi & English Questions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Test Container (Hidden Initially) -->
+    <div class="test-container" id="testContainer" style="display: none;">
+        <!-- Header -->
+        <header class="test-header">
+            <div class="header-left">
+                <h2><i class="fas fa-tools"></i> ITI Training Officer</h2>
+            </div>
+            <div class="header-right">
+                <div class="timer-box">
+                    <i class="far fa-clock"></i>
+                    <span id="timer">02:00:00</span>
+                </div>
+                <div class="question-counter-box">
+                    <span id="currentQNo">1</span>/<span id="totalQNo">100</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Test Area -->
+        <div class="main-test-area">
+            <!-- Left Panel - Questions -->
+            <div class="questions-panel">
+                <!-- Question Number Grid -->
+                <div class="question-grid" id="questionGrid"></div>
+                
+                <!-- Test Controls -->
+                <div class="test-controls">
+                    <button class="submit-test-btn" id="submitTestBtn">
+                        <i class="fas fa-check-circle"></i> Submit Test
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Panel - Current Question -->
+            <div class="question-panel">
+                <div class="question-topic" id="questionTopic">Loading...</div>
+                <div class="question-text" id="questionText">Loading...</div>
+                
+                <!-- Options -->
+                <div class="options-container" id="optionsContainer"></div>
+                
+                <!-- Navigation Buttons -->
+                <div class="nav-buttons">
+                    <button class="nav-btn prev-btn" id="prevBtn" disabled>
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="nav-btn review-btn" id="reviewBtn">
+                        <i class="far fa-flag"></i> Review Later
+                    </button>
+                    <button class="nav-btn next-btn" id="nextBtn">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Result Container (Hidden Initially) -->
+    <div class="result-container" id="resultContainer" style="display: none;">
+        <div class="result-card">
+            <h2><i class="fas fa-trophy"></i> Test Complete!</h2>
+            
+            <div class="score-circle" id="scoreCircle">0</div>
+            
+            <div class="score-details">
+                <div class="detail-item">
+                    <span>Total Questions</span>
+                    <strong>100</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Attempted</span>
+                    <strong id="attemptedCount">0</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Correct</span>
+                    <strong id="correctCount">0</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Wrong</span>
+                    <strong id="wrongCount">0</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Marks</span>
+                    <strong id="marksObtained">0</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Time Taken</span>
+                    <strong id="timeTaken">00:00:00</strong>
+                </div>
+            </div>
+            
+            <div class="result-buttons">
+                <button class="view-answers-btn" id="viewAnswersBtn">
+                    <i class="fas fa-eye"></i> View Answers
+                </button>
+                <button class="new-test-btn" id="newTestBtn">
+                    <i class="fas fa-redo"></i> New Test
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Answers Review Container (Hidden Initially) -->
+    <div class="answers-container" id="answersContainer" style="display: none;">
+        <div class="answers-header">
+            <h2><i class="fas fa-check-circle"></i> Answer Key & Explanations</h2>
+            <button class="back-btn" id="backFromAnswers">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+        
+        <div class="answers-list" id="answersList"></div>
+    </div>
+    
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
